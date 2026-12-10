@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/peliculas.js" defer></script>
+    <title>Buscador de peliculas</title>
+</head>
+<body>
+    <nav>
+        <h1>Bienvenidos a este Buscador de peliculas</h1>
+        <input type="text" name="buscador" id="buscador" placeholder="Escribe un titulo">
+    </nav>
+
+    <button id="btn-buscar">Buscar</button><br>
+    <span id="cont_resultados"></span>
+
+    <span>¿Quieres hacer un filtro?</span>
+    <label>
+        <input type="radio" name="filtro-inicial" value="vistas"> Vistas
+    </label>
+    <label>
+        <input type="radio" name="filtro-inicial" value="pendientes"> Pendientes
+    </label>
+    <label>
+    <input type="radio" name="filtro-inicial" value="genero"> Por Genero
+    </label>
+    <div id="fitrador-generos" hidden>
+
+        <label for="filtro-genero">Género:</label>
+        <select id="filtro-genero">
+            <option value="todos">Todos</option>
+            <option value="Animación">Animación</option>
+            <option value="Drama">Drama</option>
+            <option value="Accion">Acción</option>
+            <option value="Romance">Romance</option>
+            <option value="Misterio">Misterio</option>
+            <option value="Ficcion">Ciencia ficción</option>
+        </select>
+    </div>
+    <div id="pelicula">
+    </div>
+</body>
+</html>
