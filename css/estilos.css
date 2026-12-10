@@ -1,4 +1,28 @@
 img{
-        width: 248px;
-        height: 350px;
-    }
+    width: 248px;
+    height: 350px;
+}
+
+label{
+    font-weight: bold;
+}
+
+#pelicula{
+    /* display: flex; */
+    /* justify-content: space-around; */
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    line-height: 1.6;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    padding: 16px;
+}
+
+#pelicula section{
+    margin: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    border: 2px solid yellowgreen;
+
+}

@@ -81,16 +81,22 @@ const peliculas = [
     }
 ];
 
-console.log("Listado de peliculas:");
-peliculas.map(pelicula => {
-    console.log(pelicula.nombre + " (" + pelicula.duracion + ") MIN");
-});
-
+// console.log("Listado de peliculas:");
+// peliculas.map(pelicula => {
+    //     console.log(pelicula.nombre + " (" + pelicula.duracion + ") MIN");
+    // });
+    
 const div_peliculas = document.getElementById("pelicula");
 const cont_resultados = document.getElementById("cont_resultados");
 const btn_buscar = document.getElementById("btn-buscar");
+btn_buscar.addEventListener("click", buscar_pelicula);
+const texto_buscador = document.getElementById("buscador");
 const radiosFiltro = document.querySelectorAll('input[name="filtro-inicial"]');
 const divGeneros = document.getElementById("fitrador-generos");
+const selectGenero = document.getElementById("filtro-genero");
+selectGenero.addEventListener("change", aplicarFiltroRadio);
+
+// Ejemplo de cómo leer el valor actual cuando se necesita
 
 function limpiar_ventana() {
     div_peliculas.innerHTML = "";
@@ -104,60 +110,68 @@ function renderizarLista(lista, mensajeVacio = "<p>No se encontraron películas.
         div_peliculas.innerHTML = mensajeVacio;
         return;
     }
-
+    
     cont_resultados.textContent = `Resultados encontrados: ${lista.length}`;
-
+    
     for (const pelicula of lista) {
         const estadoVista = pelicula.vista ? "Sí" : "No";
         div_peliculas.insertAdjacentHTML(
             "beforeend",
-            `<label>Nombre: </label> ${pelicula.nombre}<br>
+            `<section>
+            <label>Nombre: </label> ${pelicula.nombre}<br>
              <label>Descripción: </label> ${pelicula.descripcion}<br>
              <label>Portada: </label> <img src="${pelicula.portada}"><br>
              <label>Género: </label> ${pelicula.genero}<br>
              <label>Duración (min): </label> ${pelicula.duracion}<br>
-             <label>Vista: </label> ${estadoVista}<br><hr>`
-        );
+             <label>Vista: </label> ${estadoVista}<br><hr>
+             </section>`
+            );
+        }
     }
-}
-
-function todasLasPeliculas() {
-    renderizarLista(peliculas);
-}
-
-// =========== funcionalidad del nav y filtros =============
-
-btn_buscar.addEventListener("click", buscar_pelicula);
-
-for (const radio of radiosFiltro) {
-    radio.addEventListener("change", aplicarFiltroRadio);
-}
-
-function buscar_pelicula() {
-    const textoBuscado = document.getElementById("buscador").value.trim().toLowerCase();
-
-    if (textoBuscado === "") {
-        todasLasPeliculas();
-        return;
-    }
-
-    const coincidencias = buscador_peliculas(textoBuscado);
-    renderizarLista(coincidencias, "<p>Película no encontrada, prueba con otro título.</p>");
-}
-
-function aplicarFiltroRadio() {
-    const marcado = document.querySelector('input[name="filtro-inicial"]:checked');
-    if (!marcado) return;
-
-    const tipo = marcado.value;
-    divGeneros.hidden = tipo !== "genero";
-
-    if (tipo === "vistas") {
-        renderizarLista(peliculas_vistas(peliculas), "<p>No hay películas vistas.</p>");
-    } else if (tipo === "pendientes") {
-        renderizarLista(peliculas_pendientes(peliculas), "<p>No hay películas pendientes.</p>");
-    } else if (tipo === "genero") {
+    
+    function todasLasPeliculas() {
         renderizarLista(peliculas);
+    }
+    
+    
+    for (const radio of radiosFiltro) {
+        radio.addEventListener("change", aplicarFiltroRadio);
+    }
+    
+    function buscar_pelicula() {
+        if(texto_buscador.value == ""){
+            alert("Ingresa un titulo para buscar");
+        }
+        divGeneros.hidden = true;
+        for(radio of radiosFiltro){
+            
+            radio.checked = false;
+        }
+        const textoBuscado = document.getElementById("buscador").value.trim().toLowerCase();
+        
+        if (textoBuscado === "") {
+            todasLasPeliculas();
+            return;
+        }
+        
+        const coincidencias = buscador_peliculas(textoBuscado);
+        renderizarLista(coincidencias, "<p>Película no encontrada, prueba con otro título.</p>");
+    }
+    
+    function aplicarFiltroRadio() {
+        const marcado = document.querySelector('input[name="filtro-inicial"]:checked');
+        const generoActual = selectGenero.value;
+        if (!marcado) return;
+        
+        const tipo = marcado.value;
+        divGeneros.hidden = tipo !== "genero";
+        
+        if (tipo === "vistas") {
+            renderizarLista(peliculas_vistas(peliculas), "<p>No hay películas vistas.</p>");
+        } else if (tipo === "pendientes") {
+            renderizarLista(peliculas_pendientes(peliculas), "<p>No hay películas pendientes.</p>");
+        } else if (tipo === "genero") {
+            renderizarLista(peliculas_por_genero(generoActual), "<p>No hay películas asociadas a este género.</p>");
     }
 }
 
@@ -179,10 +193,10 @@ function buscador_peliculas(palabra) {
     );
 }
 
-console.log("Peliculas vistas: ", peliculas_vistas(peliculas));
-console.log("Peliculas pendientes por ver: ", peliculas_pendientes(peliculas));
-console.log("Peliculas por género específico: ", peliculas_por_genero("Animación"));
-let busqueda = "MA";
-console.log("Peliculas que coinciden con " + busqueda + ": ", buscador_peliculas(busqueda));
+// console.log("Peliculas vistas: ", peliculas_vistas(peliculas));
+// console.log("Peliculas pendientes por ver: ", peliculas_pendientes(peliculas));
+// console.log("Peliculas por género específico: ", peliculas_por_genero("Animación"));
+// let busqueda = "MA";
+// console.log("Peliculas que coinciden con " + busqueda + ": ", buscador_peliculas(busqueda));
 
 window.addEventListener("DOMContentLoaded", todasLasPeliculas);
