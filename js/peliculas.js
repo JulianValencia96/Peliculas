@@ -2,7 +2,7 @@ const peliculas = [
     {
         nombre: "El origen",
         descripcion: "Un ladrón que roba secretos corporativos a través de los sueños recibe la misión inversa de implantar una idea.",
-        portada: "../img/el-origen.jpg",
+        portada: "img/el-origen.jpg",
         genero: "Ciencia ficción",
         duracion: 148,
         vista: true
