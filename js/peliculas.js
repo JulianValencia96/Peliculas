@@ -2,7 +2,7 @@ const peliculas = [
     {
         nombre: "El origen",
         descripcion: "Un ladrón que roba secretos corporativos a través de los sueños recibe la misión inversa de implantar una idea.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaKyetIMQI4UYIy3HEY4D0rPp7OT7uODtnWgoieaygeA&s=10",
+        portada: "../img/el-origen.jpg",
         genero: "Ciencia ficción",
         duracion: 148,
         vista: true
@@ -10,7 +10,7 @@ const peliculas = [
     {
         nombre: "Matrix",
         descripcion: "Un programador descubre que la realidad que conoce es una simulación creada por máquinas inteligentes.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-H4cFJbf0RlzMw3xzTv10kB6gdhBkoUTKxG-cxebRsQ&s=10",
+        portada: "../img/matrix.jpg",
         genero: "Ciencia ficción",
         duracion: 136,
         vista: true
@@ -18,7 +18,7 @@ const peliculas = [
     {
         nombre: "Parásitos",
         descripcion: "Una familia de escasos recursos se infiltra en la vida de una familia adinerada con consecuencias inesperadas.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEWP0EtvEQQKA1CUplqT-LzNuKoTzSUssOxxu_7PMoNA&s=10",
+        portada: "../img/parasitos.jpg",
         genero: "Drama",
         duracion: 132,
         vista: false
@@ -26,7 +26,7 @@ const peliculas = [
     {
         nombre: "Coco",
         descripcion: "Un niño apasionado por la música viaja accidentalmente a la Tierra de los Muertos para conocer su historia familiar.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuBxPC3RE9Ibd3WhiGYEmKluWnEBsNmQniBfrgCfeCgg&s=10",
+        portada: "../img/coco.jpg",
         genero: "Animación",
         duracion: 105,
         vista: true
@@ -34,7 +34,7 @@ const peliculas = [
     {
         nombre: "Interestelar",
         descripcion: "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbOOPscgX1T33ww0SXnkeH8Ua9o0BDQBnTaoYIf9Avtg&s=10",
+        portada: "../img/interestelar.jpg",
         genero: "Ciencia ficción",
         duracion: 169,
         vista: false
@@ -42,7 +42,7 @@ const peliculas = [
     {
         nombre: "Mad Max: Furia en el camino",
         descripcion: "En un desierto postapocalíptico, una rebelde y un vagabundo huyen de un tirano en un vehículo blindado.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJb5s-FKMRt1BdOGiSaBOLKaVB221p3KgAyWgWsA_-qw&s=10",
+        portada: "../img/Mad-Max.jpg",
         genero: "Acción",
         duracion: 120,
         vista: false
@@ -50,7 +50,7 @@ const peliculas = [
     {
         nombre: "La la land",
         descripcion: "Una aspirante a actriz y un músico de jazz luchan por cumplir sus sueños mientras se enamoran en Los Ángeles.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqHQyjdNvplPC3pkrQEFox8p4DpHXsroZMxPWD2iHPKQ&s=10",
+        portada: "../img/La-la-land.jpg",
         genero: "Romance",
         duracion: 128,
         vista: true
@@ -58,7 +58,7 @@ const peliculas = [
     {
         nombre: "El viaje de Chihiro",
         descripcion: "Una niña queda atrapada en un mundo mágico de espíritus y debe trabajar para liberar a sus padres.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPTZRFQUD06BPIHAQ1q3azuvtpNKmnHuzupidQurS80w&s=10",
+        portada: "../img/chihiro.jpg",
         genero: "Animación",
         duracion: 125,
         vista: false
@@ -66,7 +66,7 @@ const peliculas = [
     {
         nombre: "Knives Out",
         descripcion: "Un detective investiga la misteriosa muerte de un novelista de crimen tras su fiesta de cumpleaños número 85.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM4rvdmmaVGXXeNxY_pW2JkqXph0gYacpM2XD8QBt4qg&s=10",
+        portada: "../img/Knives-Out.jpg",
         genero: "Misterio",
         duracion: 130,
         vista: false
@@ -74,9 +74,89 @@ const peliculas = [
     {
         nombre: "Whiplash",
         descripcion: "Un joven baterista de jazz se enfrenta a un instructor exigente hasta el límite de su capacidad.",
-        portada: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOMuVJ6uqJO1OfBJYWZoZewkS13pbOVeQ3_mSsvUorvQ&s=10",
+        portada: "../img/Whiplash.jpg",
         genero: "Drama",
         duracion: 107,
+        vista: true
+    },
+    {
+        nombre: "Blade Runner 2049",
+        descripcion: "Un nuevo blade runner descubre un secreto enterrado durante mucho tiempo que podría sumir en el caos lo que queda de la sociedad.",
+        portada: "../img/blade-runner.jpg",
+        genero: "Ciencia ficción",
+        duracion: 164,
+        vista: true
+    },
+    {
+        nombre: "Dune",
+        descripcion: "El hijo de una familia noble viaja al planeta más peligroso del universo para asegurar el futuro de su gente y su pueblo.",
+        portada: "../img/dune.jpg",
+        genero: "Ciencia ficción",
+        duracion: 155,
+        vista: false
+    },
+    {
+        nombre: "La llegada",
+        descripcion: "Una lingüista es reclutada por el ejército para comunicarse con formas de vida extraterrestres tras aterrizar doce naves en la Tierra.",
+        portada: "../img/La-llegada.jpg",
+        genero: "Ciencia ficción",
+        duracion: 116,
+        vista: true
+    },
+    {
+        nombre: "Anatomía de una caída",
+        descripcion: "Una mujer es sospechosa de la muerte de su marido tras una caída misteriosa, y su único testigo es su hijo con discapacidad visual.",
+        portada: "../img/Anatomía.jpg",
+        genero: "Drama",
+        duracion: 151,
+        vista: false
+    },
+    {
+        nombre: "Cadena perpetua",
+        descripcion: "Dos hombres encarcelados entablan una profunda amistad a lo largo de los años, hallando consuelo y redención mediante actos de decencia común.",
+        portada: "../img/Cadena-perpetua.jpg",
+        genero: "Drama",
+        duracion: 142,
+        vista: true
+    },
+    {
+        nombre: "Spider-Man: Un nuevo universo",
+        descripcion: "Un adolescente de Brooklyn se convierte en el Spider-Man de su realidad y debe unir fuerzas con otros héroes arácnidos de distintas dimensiones.",
+        portada: "../img/Sipiderman.jpg",
+        genero: "Animación",
+        duracion: 117,
+        vista: true
+    },
+    {
+        nombre: "WALL-E",
+        descripcion: "En un futuro lejano y abandonado, un pequeño robot compactador de basura descubre un nuevo propósito cuando conoce a una sonda llamada Eva.",
+        portada: "../img/wall-e.jpg",
+        genero: "Animación",
+        duracion: 98,
+        vista: false
+    },
+    {
+        nombre: "John Wick",
+        descripcion: "Un exasesino a sueldo sale de su retiro para perseguir a los responsables de un robo que le arrebató lo único que le quedaba de su esposa.",
+        portada: "../img/John-Wick.jpg",
+        genero: "Acción",
+        duracion: 101,
+        vista: true
+    },
+    {
+        nombre: "Heat",
+        descripcion: "Un meticuloso ladrón de bancos y un teniente de policía obsesionado con atraparlo chocan en las calles de Los Ángeles.",
+        portada: "../img/Heat.jpg",
+        genero: "Acción",
+        duracion: 170,
+        vista: false
+    },
+    {
+        nombre: "Seven",
+        descripcion: "Dos detectives persiguen a un asesino en serie que utiliza los siete pecados capitales como eje de sus crímenes.",
+        portada: "../img/Seven.jpg",
+        genero: "Misterio",
+        duracion: 127,
         vista: true
     }
 ];

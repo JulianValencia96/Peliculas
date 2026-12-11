@@ -1,3 +1,13 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+
 img{
     width: 248px;
     height: 350px;
@@ -5,6 +15,95 @@ img{
 
 label{
     font-weight: bold;
+}
+
+ #contenedor{
+    text-align: center;
+    line-height: 1.6;
+    border-bottom: 3px solid #004f42;
+    padding-bottom: 30px;
+
+    font-family: "Mallanna", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+#contenedor span{
+    font-size: 20px;
+}
+h1{
+    font-size: clamp(1.35rem, 5vw, 2.4rem);
+    text-align: center;
+    max-width: 100%;
+    padding: 0 12px;
+
+    color: #008c82;
+    text-shadow: 0 0 6px #38bdf8, 0 0 16px #0284c7;
+    
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+    
+}
+
+.barra-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    margin: 16px auto;
+    padding: 0 12px;
+    background-color: beige;
+    min-height: 100px;
+}
+
+#buscador {
+    width: min(360px, 75vw);
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    flex: 1 1 200px;
+    max-width: 360px;
+}
+
+#buscador:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+@media (max-width: 600px) {
+    .barra-busqueda {
+        align-items: stretch;
+    }
+
+    #buscador,
+    #btn-buscar {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+#btn-buscar{
+
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #0f766e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+#btn-buscar:active {
+    transform: scale(0.98);
 }
 
 #pelicula{
